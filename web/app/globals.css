@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Single source of truth: web/DESIGN.md.
+ * Two themes share one set of names: dark is the default on :root, light overrides it under
+ * [data-theme='light'] (set before first paint by the inline script in app/layout.tsx).
+ * Accent is baby blue (#89cff0). It is a FILL colour: text and thin rings that must stay readable on a
+ * light surface use --accent-ink, which equals the accent in dark and a deeper blue in light.
+ * Contrast (computed): dark fg #f4f4f5 on card 15.5:1, fg-muted #a1a1aa 6.6:1, accent on core 11.1:1,
+ * on-accent #06202e on accent 9.8:1, danger 9.0:1, warn 11.8:1.
+ * Light fg #0f172a on card 17.4:1, fg-muted #52617a 6.1:1 (5.4:1 on canvas), accent-ink #0b6a9a 5.8:1,
+ * on-accent #0a2433 on accent 9.3:1, danger #b42318 6.4:1, warn #a15207 5.5:1.
+ */
+:root {
+  --canvas: #09090b;
+  --core: #101013;
+  --pop: #141418;
+  --field: #0a0a0c;
+  --field-hover: #0d0d10;
+  --raised: #1a1a1f;
+  --shell: rgb(255 255 255 / 0.03);
+  --card: rgb(255 255 255 / 0.05);
+  --card-hover: rgb(255 255 255 / 0.075);
+  --line: rgb(255 255 255 / 0.1);
+  --line-soft: rgb(255 255 255 / 0.06);
+  --edge: rgb(255 255 255 / 0.37);
+  --ink: #ffffff;
+  --hi: rgb(255 255 255 / 0.08);
+  --hi-soft: rgb(255 255 255 / 0.05);
+  --scrim: rgb(4 4 8 / 0.6);
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --accent: #89cff0;
+  --accent-strong: #a6dcf5;
+  --accent-ink: #89cff0;
+  --on-accent: #06202e;
+  --danger: #fca5a5;
+  --warn: #fcd34d;
+  --tint: 4 4 8;
+  --urgent-edge: rgb(248 113 113 / 0.22);
+  --urgent-drop: rgb(220 60 60 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --canvas: #e8eef5;
+  --core: #f5f8fb;
+  --pop: #fbfcfe;
+  --field: #eaeff5;
+  --field-hover: #e2e9f1;
+  --raised: #e1e8f0;
+  --shell: rgb(15 23 42 / 0.045);
+  --card: #fbfcfe;
+  --card-hover: #eef4fa;
+  --line: rgb(15 23 42 / 0.14);
+  --line-soft: rgb(15 23 42 / 0.08);
+  --edge: rgb(15 23 42 / 0.55);
+  --ink: #0f172a;
+  --hi: rgb(255 255 255 / 0.9);
+  --hi-soft: rgb(255 255 255 / 0.9);
+  --scrim: rgb(15 23 42 / 0.35);
+  --fg: #0f172a;
+  --fg-muted: #52617a;
+  --accent: #89cff0;
+  --accent-strong: #74c2e8;
+  --accent-ink: #0b6a9a;
+  --on-accent: #0a2433;
+  --danger: #b42318;
+  --warn: #a15207;
+  --tint: 30 41 59;
+  --urgent-edge: rgb(180 35 24 / 0.16);
+  --urgent-drop: rgb(180 35 24 / 0.22);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-core: var(--core);
+  --color-pop: var(--pop);
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+  --color-raised: var(--raised);
+  --color-shell: var(--shell);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-scrim: var(--scrim);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+}
+
+@theme {
+  --font-sans: var(--font-vazirmatn), var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-vazirmatn), var(--font-geist-mono), ui-monospace, monospace;
+
+  /* One radius scale: shell 32, core 26 (shell minus 6px padding), card 18, field 14, interactive pills use rounded-full. */
+  --radius-shell: 2rem;
+  --radius-core: calc(2rem - 0.375rem);
+  --radius-card: 1.125rem;
+  --radius-field: 0.875rem;
+
+  /* Shadows are tinted to the canvas hue, never pure black. */
+  --shadow-core: inset 0 1px 1px var(--hi);
+  --shadow-raised: inset 0 1px 0 var(--hi), 0 1px 2px rgb(var(--tint) / 0.5);
+  --shadow-pressed: inset 0 2px 4px rgb(var(--tint) / 0.55);
+  --shadow-field: inset 0 1px 2px rgb(var(--tint) / 0.55);
+  --shadow-pop: 0 24px 48px -16px rgb(var(--tint) / 0.75);
+  --shadow-dialog: 0 40px 90px -28px rgb(var(--tint) / 0.85);
+  --shadow-bar: 0 12px 32px -16px rgb(var(--tint) / 0.8);
+  --shadow-urgent: inset 0 1px 0 var(--urgent-edge), 0 10px 24px -16px var(--urgent-drop);
+
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-shimmer: shimmer 1.8s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  --animate-pulse-dot: pulse-dot 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  --animate-flash: flash 1.6s cubic-bezier(0.32, 0.72, 0, 1) 1 forwards;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes pulse-dot {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.75);
+    }
+  }
+  /* Opacity-only highlight on a card another person just changed. */
+  @keyframes flash {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.4;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  /* Film grain: one fixed, click-through layer. Never on a scrolling container. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* The one ambient light: a faint accent-tinted wash from the top of the canvas. */
+@utility canvas-light {
+  background-image: radial-gradient(64rem 34rem at 50% -10rem, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+}
+
+@utility scrollbar-thin-dark {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 20%, transparent) transparent;
+}
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+/* Jalali date picker (react-multi-date-picker), restyled from its grey "bg-dark" theme to the board palette. */
+.bg-dark.rmdp-wrapper.rmdp-wrapper {
+  background-color: var(--pop);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-sans);
+}
+
+.bg-dark .rmdp-week-day,
+.bg-dark .rmdp-header-values {
+  color: var(--fg-muted);
+}
+
+.bg-dark .rmdp-day:not(.rmdp-deactive),
+.bg-dark .rmdp-header-values {
+  color: var(--fg);
+}
+
+.bg-dark .rmdp-day.rmdp-today span {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--fg);
+}
+
+.bg-dark .rmdp-day.rmdp-selected span:not(.highlight) {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.bg-dark .rmdp-day:not(.rmdp-disabled, .rmdp-day-hidden) span:hover {
+  background-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--fg);
+}
+
+.bg-dark .rmdp-arrow {
+  border-color: var(--fg-muted);
+}
+
+.bg-dark .rmdp-arrow-container:hover {
+  background-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  box-shadow: none;
+}
